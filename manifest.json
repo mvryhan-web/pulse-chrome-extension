@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "PULSE Audio Meter & Prompt Helper",
+  "version": "1.0.0",
+  "description": "Free local MP3/WAV loudness & BPM meter, Suno/Udio prompt builder, live Top 5 chart, and 1-click 1v1 blind battle launcher.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://pulse.deepsyq.app/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PULSE Audio Meter & Prompt Helper",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

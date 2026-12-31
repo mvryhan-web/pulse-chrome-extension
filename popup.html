@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PULSE Audio Meter &amp; Prompt Helper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="PULSE" width="24" height="24" />
+      <span>PULSE Helper</span>
+    </div>
+    <a class="badge" href="https://pulse.deepsyq.app/rate" target="_blank" rel="noopener">Full /rate Card</a>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="meter">Audio Meter</button>
+    <button class="tab" data-tab="prompt">Prompt Helper</button>
+    <button class="tab" data-tab="live">PULSE Live</button>
+  </nav>
+
+  <section id="tab-meter" class="panel active">
+    <label class="drop" for="fileInput">
+      <strong>Drop or pick MP3 / WAV</strong>
+      <span>100% local Web Audio API analysis (private)</span>
+      <input id="fileInput" type="file" accept="audio/*" />
+    </label>
+    <div id="meterStatus" class="status">No file loaded yet.</div>
+    <div id="meterResults" class="stats hidden">
+      <div class="scoreRow">
+        <div class="bigScore" id="mScore">--</div>
+        <div>
+          <div class="verdict" id="mVerdict">--</div>
+          <div class="sub" id="mMeta">--</div>
+        </div>
+      </div>
+      <div class="barWrap"><span>Hook</span><span id="mHook">--</span></div>
+      <div class="bar"><div id="bHook"></div></div>
+      <div class="barWrap"><span>Mix Punch</span><span id="mPunch">--</span></div>
+      <div class="bar"><div id="bPunch"></div></div>
+      <div class="barWrap"><span>Energy</span><span id="mEnergy">--</span></div>
+      <div class="bar"><div id="bEnergy"></div></div>
+    </div>
+    <div class="ctaRow">
+      <a class="btn primary" href="https://pulse.deepsyq.app/rate" target="_blank" rel="noopener">Export 9:16 Hit-Score Card</a>
+      <a class="btn ghost" href="https://pulse.deepsyq.app/battles" target="_blank" rel="noopener">Test in 1v1 Battle</a>
+    </div>
+  </section>
+
+  <section id="tab-prompt" class="panel">
+    <div class="grid2">
+      <select id="pGenre">
+        <option>Synthwave Darkwave</option>
+        <option>Melodic Techno</option>
+        <option>Drift Phonk</option>
+        <option>Indie Dream Pop</option>
+        <option>Modern Trap / Hip-Hop</option>
+        <option>Lo-Fi Chillhop</option>
+        <option>Cinematic Orchestral Rock</option>
+        <option>Afrobeats Groove</option>
+      </select>
+      <select id="pMood">
+        <option>Midnight Drive</option>
+        <option>High Energy Gym</option>
+        <option>Emotional Nostalgic</option>
+        <option>Festival Peak</option>
+        <option>Late Night Study</option>
+        <option>Dark Gritty</option>
+      </select>
+      <select id="pVocal">
+        <option>Breathy expressive vocal</option>
+        <option>Anthemic stacked chorus</option>
+        <option>Crisp rap cadence</option>
+        <option>Instrumental only</option>
+      </select>
+      <input id="pBpm" type="number" min="60" max="190" value="124" placeholder="BPM" />
+    </div>
+    <input id="pExtra" type="text" placeholder="Extra tags (e.g. analog bass, punchy snare, wide reverb)" />
+    <div id="promptOut" class="out">Select tags to build your Suno / Udio prompt.</div>
+    <div class="ctaRow">
+      <button id="btnBuild" class="btn primary" type="button">Build &amp; Copy</button>
+      <button id="btnSave" class="btn ghost" type="button">Save Favorite</button>
+    </div>
+    <div id="favList" class="favs"></div>
+  </section>
+
+  <section id="tab-live" class="panel">
+    <div class="liveHdr">
+      <strong>Weekly Top 5 Live</strong>
+      <a href="https://pulse.deepsyq.app/top-100" target="_blank" rel="noopener">Full Top 100</a>
+    </div>
+    <div id="liveList" class="liveList">Loading live rankings...</div>
+    <div class="quickLinks">
+      <a href="https://pulse.deepsyq.app/battles" target="_blank" rel="noopener">1v1 Battles</a>
+      <a href="https://pulse.deepsyq.app/ab" target="_blank" rel="noopener">Blind A/B</a>
+      <a href="https://pulse.deepsyq.app/challenge" target="_blank" rel="noopener">Challenge</a>
+      <a href="https://pulse.deepsyq.app/receipt" target="_blank" rel="noopener">Sound Receipt</a>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
