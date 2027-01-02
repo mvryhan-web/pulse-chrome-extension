@@ -1,15 +1,42 @@
 ﻿{
     "manifest_version":  3,
     "name":  "PULSE Audio Meter \u0026 Prompt Helper",
-    "version":  "1.0.1",
+    "version":  "1.1.0",
     "homepage_url":  "https://pulse.deepsyq.app/chrome-extension",
-    "description":  "Free local MP3/WAV loudness \u0026 BPM meter, Suno/Udio prompt builder, live Top 5 chart, and 1-click 1v1 blind battle launcher.",
+    "description":  "Free local MP3/WAV loudness \u0026 BPM meter, Suno/Udio 1-click PULSE bridge button, prompt builder, live Top 5 chart \u0026 1v1 blind battles.",
     "permissions":  [
                         "storage"
                     ],
     "host_permissions":  [
                              "https://pulse.deepsyq.app/*"
                          ],
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "https://suno.com/*",
+                                                "https://*.suno.com/*",
+                                                "https://udio.com/*",
+                                                "https://*.udio.com/*"
+                                            ],
+                                "js":  [
+                                           "content_suno_udio.js"
+                                       ],
+                                "run_at":  "document_idle"
+                            }
+                        ],
+    "web_accessible_resources":  [
+                                     {
+                                         "resources":  [
+                                                           "icons/icon48.png"
+                                                       ],
+                                         "matches":  [
+                                                         "https://suno.com/*",
+                                                         "https://*.suno.com/*",
+                                                         "https://udio.com/*",
+                                                         "https://*.udio.com/*"
+                                                     ]
+                                     }
+                                 ],
     "action":  {
                    "default_popup":  "popup.html",
                    "default_title":  "PULSE Audio Meter \u0026 Prompt Helper",
