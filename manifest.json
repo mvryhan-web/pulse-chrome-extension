@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "PULSE Audio Meter & Prompt Helper",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "homepage_url": "https://pulse.deepsyq.app/chrome-extension",
   "description": "Free local MP3/WAV loudness & BPM meter, Suno/Udio prompt builder, live Top 5 chart, and 1-click 1v1 blind battle launcher.",
   "permissions": ["storage"],
   "host_permissions": ["https://pulse.deepsyq.app/*"],

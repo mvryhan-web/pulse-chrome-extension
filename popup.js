@@ -105,41 +105,58 @@
     return [g, m, v, bpm + ' BPM', ex || 'tight low-end, crisp stereo master, memorable chorus hook'].filter(Boolean).join(', ');
   }
 
+  function storageGet(defaults, cb) {
+    if (typeof browser !== 'undefined' && browser.storage && browser.storage.local) {
+      browser.storage.local.get(defaults).then(function (d) { cb(d || defaults); }, function () { cb(defaults); });
+    } else if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.get(defaults, function (d) { cb(d || defaults); });
+    }
+  }
+  function storageSet(obj, cb) {
+    if (typeof browser !== 'undefined' && browser.storage && browser.storage.local) {
+      browser.storage.local.set(obj).then(function () { if (cb) cb(); }, function () {});
+    } else if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+      chrome.storage.local.set(obj, function () { if (cb) cb(); });
+    }
+  }
+  var UTM_EXT = '?utm_source=browser_ext&utm_medium=extension&utm_campaign=v1';
+
   function renderFavs() {
     var box = document.getElementById('favList');
-    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.get({ savedPrompts: [] }, function (data) {
-        var list = data.savedPrompts || [];
-        box.innerHTML = '';
-        list.slice(0, 6).forEach(function (txt) {
-          var div = document.createElement('div');
-          div.className = 'favItem';
-          div.textContent = txt;
-          div.addEventListener('click', function () {
-            document.getElementById('promptOut').textContent = txt;
+    storageGet({ savedPrompts: [] }, function (data) {
+      var list = (data && data.savedPrompts) ? data.savedPrompts : [];
+      box.textContent = '';
+      list.slice(0, 6).forEach(function (txt) {
+        var div = document.createElement('div');
+        div.className = 'favItem';
+        div.textContent = txt;
+        div.addEventListener('click', function () {
+          document.getElementById('promptOut').textContent = txt;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).catch(function () {});
-          });
-          box.appendChild(div);
+          }
         });
+        box.appendChild(div);
       });
-    }
+    });
   }
 
   document.getElementById('btnBuild').addEventListener('click', function () {
     var p = buildPromptText();
     document.getElementById('promptOut').textContent = p;
-    navigator.clipboard.writeText(p).catch(function () {});
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(p).catch(function () {});
+    }
   });
 
   document.getElementById('btnSave').addEventListener('click', function () {
     var p = buildPromptText();
     document.getElementById('promptOut').textContent = p;
-    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.get({ savedPrompts: [] }, function (data) {
-        var next = [p].concat((data.savedPrompts || []).filter(function (x) { return x !== p; })).slice(0, 12);
-        chrome.storage.local.set({ savedPrompts: next }, renderFavs);
-      });
-    }
+    storageGet({ savedPrompts: [] }, function (data) {
+      var list = (data && data.savedPrompts) ? data.savedPrompts : [];
+      var next = [p].concat(list.filter(function (x) { return x !== p; })).slice(0, 12);
+      storageSet({ savedPrompts: next }, renderFavs);
+    });
   });
   renderFavs();
 
@@ -151,18 +168,22 @@
       .then(function (d) {
         var items = (d && d.tracks ? d.tracks : []).slice(0, 5);
         if (!items.length) { box.textContent = 'No rankings available right now.'; return; }
-        box.innerHTML = '';
+        box.textContent = '';
         items.forEach(function (t, i) {
           var a = document.createElement('a');
           a.className = 'liveRow';
-          a.href = 'https://pulse.deepsyq.app/track/' + encodeURIComponent(t.slug || '');
+          a.href = 'https://pulse.deepsyq.app/track/' + encodeURIComponent(t.slug || '') + UTM_EXT;
           a.target = '_blank';
           a.rel = 'noopener';
           var left = document.createElement('span');
           left.style.overflow = 'hidden';
           left.style.textOverflow = 'ellipsis';
           left.style.whiteSpace = 'nowrap';
-          left.innerHTML = '<span class="r">#' + (i + 1) + '</span>' + String(t.title || 'Untitled').replace(/[<>&]/g, '');
+          var rankSpan = document.createElement('span');
+          rankSpan.className = 'r';
+          rankSpan.textContent = '#' + (i + 1) + ' ';
+          left.appendChild(rankSpan);
+          left.appendChild(document.createTextNode(String(t.title || 'Untitled')));
           var right = document.createElement('span');
           right.className = 'p';
           right.textContent = (Number(t.plays || 0)) + ' plays';
